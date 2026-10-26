@@ -1,0 +1,6 @@
+# Keep generated files outside the scientific source tree.
+results/
+build/
+__pycache__/
+*.py[cod]
+.venv/

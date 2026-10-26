@@ -1,0 +1,54 @@
+% Draw the geometric construction with LaTeX typography.
+
+\centering
+\input{figures/common/figure_style}
+\begin{tikzpicture}[ndt picture,x=1.2cm,y=1.2cm]
+\begin{scope}[shift={(-4.7,0)}]
+ \node[ndt part] at (-1.35,1.6) {(a)};
+ \draw[ndt construction] (0,0) circle (1);
+ \coordinate (A) at (1,0); \coordinate (B) at (0,1);
+ \coordinate (C) at (-1,0); \coordinate (D) at (.812308,-.338462);
+ \draw[ndt edge,fill=ndtBlue!7] (A)--(B)--(C)--(D)--cycle;
+ \draw[ndt selected] (B)--(D);
+ \foreach \P in {A,B,C,D} \node[ndt dot] at (\P) {};
+ \node[above right] at (A) {$A$}; \node[above] at (B) {$B$};
+ \node[left] at (C) {$C$}; \node[below right] at (D) {$D_{\mathrm{in}}$};
+ \node at (0,-1.35) {$s=+1$, $BD_{\mathrm{in}}$};
+\end{scope}
+\begin{scope}[shift={(-1.3,0)}]
+ \node[ndt part] at (-1.35,1.6) {(b)};
+ \draw[ndt construction] (0,0) circle (1);
+ \coordinate (A) at (1,0); \coordinate (B) at (0,1);
+ \coordinate (C) at (-1,0); \coordinate (D) at (1.033846,-.430769);
+ \draw[ndt edge,fill=ndtOrange!8] (A)--(B)--(C)--(D)--cycle;
+ \draw[ndt selected,draw=ndtOrange] (A)--(C);
+ \foreach \P in {A,B,C,D} \node[ndt dot] at (\P) {};
+ \node[above right] at (A) {$A$}; \node[above] at (B) {$B$};
+ \node[left] at (C) {$C$}; \node[below right] at (D) {$D_{\mathrm{out}}$};
+ \node at (0,-1.35) {$s=-1$, $AC$};
+\end{scope}
+\begin{scope}[shift={(3.3,0)}]
+ \node[ndt part] at (-2.2,1.6) {(c) Between chains};
+ \draw[ndt construction] (-1,0) circle (1);
+ \draw[ndt construction] (1,0) circle (1);
+ \draw[black!45,line width=.5pt] (-2.2,0)--(2.2,0);
+ \draw[black!65,line width=.6pt] (-1.055,0)--(-.945,0) (-1,-.055)--(-1,.055);
+ \draw[black!65,line width=.6pt] (.945,0)--(1.055,0) (1,-.055)--(1,.055);
+ \node[below] at (-1,0) {$o_q$}; \node[below] at (1,0) {$o_r$};
+ \draw[black!50,densely dotted] (.48,.82)--(.48,0);
+ \draw[black!65,line width=.45pt] (.4,0)--(.4,.08)--(.48,.08);
+ \node[below] at (.48,0) {$V$};
+ \node[ndt dot] at (0,0) {};
+ \node[below left] at (0,-.04) {$C$};
+ \draw[ndt arrow,line width=1.2pt] (0,0)--(.48,.82);
+ \node[above left] at (.48,.82) {$Z_C$};
+ \draw[ndt arrow] (-1.05,.44)--(-.65,.44);
+ \node[above] at (-.85,.44) {$n_q$};
+ \draw[ndt arrow] (1.05,.44)--(.65,.44);
+ \node[above] at (.85,.44) {$n_r$};
+ \node at (-1,-1.3) {$\langle Z_C,n_q\rangle=V$};
+ \node at (1.2,-1.3) {$\langle Z_C,n_r\rangle=-V$};
+ \node at (-1,-1.75) {$\Lambda_q:\ +c(t)V$};
+ \node at (1.2,-1.75) {$\Lambda_r:\ -c(t)V$};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying article when using these materials."
+title: "Finding most likely Delaunay triangulations of imprecise points is NP-hard: reproducibility materials"
+type: software
+authors:
+  - family-names: "de Castro"
+    given-names: "Pedro M. M."
+    affiliation: "Centro de Informatica, Universidade Federal de Pernambuco"
+    orcid: "https://orcid.org/0000-0002-9470-7458"
+version: "1.0.0"
+repository-code: "https://github.com/tashimir/most-likely-delaunay-triangulations"

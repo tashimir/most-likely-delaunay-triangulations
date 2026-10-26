@@ -1,0 +1,51 @@
+% Draw the geometric construction with LaTeX typography.
+
+\centering
+\input{figures/common/figure_style}
+\begin{tikzpicture}[ndt picture,x=1.12cm,y=1.12cm]
+\begin{scope}[shift={(0,0)}]
+  \node[ndt part] at (-1.25,1.65) {(a) Straight cell};
+  \draw[ndt construction] (0,0) circle (1);
+  \coordinate (A) at (1,0); \coordinate (B) at (-1,0);
+  \coordinate (C) at (0,1); \coordinate (D) at (.923076923,.384615385);
+  \draw[ndt edge,fill=ndtBlue!6] (A)--(D)--(C)--(B)--cycle;
+  \draw[black!45,line width=.5pt] (0,0)--(A) (0,0)--(D);
+  \foreach \P in {A,B,C,D} \node[ndt dot] at (\P) {};
+  \node[right=3pt] at (A) {$A$}; \node[left=3pt] at (B) {$B$};
+  \node[above=3pt] at (C) {$C$};
+  \draw[black!65,line width=.5pt] (D)--(1.35,.72);
+  \node[anchor=west] at (1.35,.72) {$D(t)$};
+  \node at (0,-1.65) {$B$ opposite $A$};
+\end{scope}
+\begin{scope}[shift={(4.1,0)}]
+  \node[ndt part] at (-1.25,1.65) {(b) Corner cell};
+  \draw[ndt construction] (0,0) circle (1);
+  \coordinate (A) at (1,0); \coordinate (B) at (0,1);
+  \coordinate (C) at (-1,0); \coordinate (D) at (.923076923,-.384615385);
+  \draw[ndt edge,fill=ndtBlue!6] (A)--(B)--(C)--(D)--cycle;
+  \draw[black!45,line width=.5pt] (0,0)--(A) (0,0)--(D);
+  \foreach \P in {A,B,C,D} \node[ndt dot] at (\P) {};
+  \node[right=3pt] at (A) {$A$}; \node[above=3pt] at (B) {$B$};
+  \node[left=3pt] at (C) {$C$};
+  \draw[black!65,line width=.5pt] (D)--(1.35,-.72);
+  \node[anchor=west] at (1.35,-.72) {$D(t)$};
+  \node at (0,-1.65) {$B$ a quarter turn from $A$};
+\end{scope}
+\begin{scope}[shift={(9.1,0)}]
+  \node[ndt part] at (-2.1,1.65) {(c) Within one chain};
+  \draw[ndt construction] (-1,0) circle (1);
+  \draw[ndt construction] (1,0) circle (1);
+  \draw[black!40,line width=.45pt] (-1,0)--(1,0);
+  \node[ndt dot] at (0,0) {};
+  \draw[ndt arrow,line width=1.2pt] (0,0)--(.36,.78);
+  \node[above right] at (.36,.78) {$Z$};
+  \draw[ndt arrow] (-1.1,.42)--(-.65,.42);
+  \draw[ndt arrow] (1.1,.42)--(.65,.42);
+  \node[above] at (-.88,.42) {$n_q$};
+  \node[above] at (.88,.42) {$n_r$};
+  \node[below] at (-1,0) {$q$}; \node[below] at (1,0) {$r$};
+  \draw[black!45,line width=.45pt] (0,-.10)--(0,-1.05);
+  \node at (0,-1.23) {$A_q=B_r$};
+  \node at (0,-1.65) {Same sign in both tests};
+\end{scope}
+\end{tikzpicture}
