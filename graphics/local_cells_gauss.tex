@@ -1,0 +1,133 @@
+% In "Encoding an independent set in Delaunay diagonals", position of the private site and the three shared radial displacements in the Gaussian reduction.
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{diagblue}{HTML}{1969A2}
+\definecolor{diagorange}{HTML}{BB500D}
+\definecolor{risegreen}{HTML}{007462}
+\definecolor{fallpurple}{HTML}{79327C}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small,text=black,line cap=round,line join=round,
+ txt/.style={inner sep=0pt},hd/.style={txt,anchor=west},
+ cell/.style={draw=black!65,fill=white,line width=.54pt,dash pattern=on 2.1pt off 1.25pt},
+ bridge/.style={draw=black!82,fill=white,line width=.75pt},
+ marker/.style={draw=black,fill=white,line width=.55pt},
+ movement/.style={draw=black,line width=.85pt,-{Stealth[length=1.65mm,width=1.15mm]}},
+ hull/.style={draw=black!74,line width=.46pt},guide/.style={draw=black!56,line width=.39pt}]
+
+\node[hd] at (0.00000,69.30000) {(a) Position of the private site};
+\node[txt] at (76.00000,69.30000) {$D$ inward selects $BD$};
+\node[txt] at (127.00000,69.30000) {$D$ outward selects $AC$};
+\node[txt] at (25.00000,35.10000) {(b) Along a cycle};
+\node[txt] at (76.00000,35.10000) {(c) Lower bridge contact};
+\node[txt] at (127.00000,35.10000) {(d) Upper bridge contact};
+\path[cell] (9.50000,52.25000) circle[radius=10.10000mm];
+\path[hull] (19.60000,52.25000)--(9.50000,62.35000)--(9.50000,42.15000)--(18.82308,48.36538)--cycle;
+\draw[guide] (9.50000,52.25000)--(19.60000,52.25000);
+\draw[guide] (9.50000,52.25000)--(18.82308,48.36538);
+\fill[black!11] (9.50000,52.25000)--(14.90000,52.25000) arc[start angle=0,end angle=-22.619865,radius=5.4mm]--cycle;
+\draw[black!72,line width=.48pt] (14.90000,52.25000) arc[start angle=0,end angle=-22.619865,radius=5.4mm];
+\node[txt,font=\footnotesize] at (16.80000,50.96000) {$\theta$};
+\path[fill=black] (19.60000,52.25000) circle[radius=0.32000mm];
+\path[fill=black] (9.50000,62.35000) circle[radius=0.32000mm];
+\path[fill=black] (9.50000,42.15000) circle[radius=0.32000mm];
+\path[fill=black] (18.82308,48.36538) circle[radius=0.32000mm];
+\path[marker] (18.82308,48.36538) circle[radius=0.59000mm];
+\path[fill=black] (9.50000,52.25000) circle[radius=0.25000mm];
+\node[txt,anchor=south west] at (20.10000,52.95000) {$A$};
+\node[txt,anchor=south] at (9.50000,62.85000) {$B$};
+\node[txt,anchor=north] at (9.50000,41.65000) {$C$};
+\node[txt,anchor=north west] at (19.82308,47.66538) {$D_0$};
+\node[txt,anchor=south east] at (8.70000,52.85000) {$O$};
+\node[hd] at (24.60000,54.70000) {$t=\tan(\theta/2)$};
+\node[hd] at (24.60000,48.60000) {$D_0\to A$ as $t\to0^+$};
+\path[cell] (63.00000,52.80000) circle[radius=9.25000mm];
+\path[hull,fill=diagblue!7] (72.25000,52.80000)--(63.00000,62.05000)--(63.00000,43.55000)--(69.74538,49.98942)--cycle;
+\draw[draw=diagblue,line width=1.12pt] (63.00000,62.05000)--(69.74538,49.98942);
+\path[fill=black] (72.25000,52.80000) circle[radius=0.26000mm];
+\path[fill=black] (63.00000,62.05000) circle[radius=0.26000mm];
+\path[fill=black] (63.00000,43.55000) circle[radius=0.26000mm];
+\path[fill=black] (69.74538,49.98942) circle[radius=0.26000mm];
+\draw[black!45,densely dotted,line width=.38pt] (72.45,49.28)--(78.5,50.0);
+\path[marker] (71.53846,49.24231) circle[radius=0.66000mm];
+\path[fill=black] (69.74538,49.98942) circle[radius=0.42000mm];
+\draw[draw=black!86,line width=.65pt,-{Stealth[length=1.9mm,width=1.35mm]}] (90.78269,50.93221)--(82.55577,54.36010);
+\path[marker] (90.78269,50.93221) circle[radius=0.72000mm];
+\path[fill=black] (81.81731,54.66779) circle[radius=0.51000mm];
+\node[txt,anchor=south] at (90.78269,52.03221) {$D_0$};
+\node[txt,anchor=south] at (81.81731,55.76779) {$D$};
+\node[txt] at (86.30000,45.90000) {shift ($5\times$)};
+\path[cell] (114.00000,52.80000) circle[radius=9.25000mm];
+\path[hull,fill=diagorange!7] (123.25000,52.80000)--(114.00000,62.05000)--(114.00000,43.55000)--(124.67308,48.35288)--cycle;
+\draw[draw=diagorange,double=white,double distance=.60pt,line width=.48pt] (123.25000,52.80000)--(114.00000,43.55000);
+\path[fill=black] (123.25000,52.80000) circle[radius=0.26000mm];
+\path[fill=black] (114.00000,62.05000) circle[radius=0.26000mm];
+\path[fill=black] (114.00000,43.55000) circle[radius=0.26000mm];
+\path[fill=black] (124.67308,48.35288) circle[radius=0.26000mm];
+\draw[black!45,densely dotted,line width=.38pt] (125.25,49.1)--(130.3,53.7);
+\path[marker] (122.53846,49.24231) circle[radius=0.66000mm];
+\path[fill=black] (124.67308,48.35288) circle[radius=0.42000mm];
+\draw[draw=black!86,line width=.65pt,-{Stealth[length=1.9mm,width=1.35mm]}] (131.96346,55.02356)--(141.89808,50.88413);
+\path[marker] (131.96346,55.02356) circle[radius=0.72000mm];
+\path[fill=black] (142.63654,50.57644) circle[radius=0.51000mm];
+\node[txt,anchor=south] at (131.96346,56.12356) {$D_0$};
+\node[txt,anchor=south] at (142.63654,51.67644) {$D$};
+\node[txt] at (137.30000,45.90000) {shift ($5\times$)};
+\path[cell,fill=risegreen!14] (16.80000,17.60000) circle[radius=8.20000mm];
+\node[txt,font=\large] at (15.35000,14.40000) {$\Lambda_{i}$};
+\draw[draw=risegreen,line width=1.08pt,-{Stealth[length=1.62mm,width=1.35mm]}] (20.10000,12.32000)--(20.10000,15.58000);
+\path[cell,fill=risegreen!14] (33.20000,17.60000) circle[radius=8.20000mm];
+\node[txt,font=\large] at (31.75000,14.40000) {$\Lambda_{j}$};
+\draw[draw=risegreen,line width=1.08pt,-{Stealth[length=1.62mm,width=1.35mm]}] (36.50000,12.32000)--(36.50000,15.58000);
+\node[txt,font=\large] at (25.00000,28.45000) {$A_i=B_j$};
+\draw[movement] (25.00000,17.60000)--(30.70000,17.60000);
+\path[marker] (25.00000,17.60000) circle[radius=0.66000mm];
+\path[fill=black] (25.00000,17.60000) circle[radius=0.23000mm];
+\node[txt,font=\normalsize] at (32.45000,20.70000) {$U>0$};
+\node[txt,font=\large] at (14.60000,5.65000) {$+a_iU$};
+\node[txt,font=\large] at (35.40000,5.65000) {$(-b_j)(-U)$};
+\node[txt,font=\normalsize] at (25.00000,-1.15000) {$\mathrm{Cov}=a_i b_j\sim t$};
+\fill[black!70] (22.00000,-7.85000) rectangle (36.64000,-6.25000);
+\draw[draw=black!80,line width=.48pt] (22.00000,-8.45000)--(22.00000,-5.65000);
+\node[txt,font=\normalsize,anchor=west] at (37.94000,-7.05000) {$+24$};
+\node[txt,font=\footnotesize,anchor=north] at (22.00000,-8.80000) {$0$};
+\path[cell,fill=risegreen!14] (67.80000,17.60000) circle[radius=8.20000mm];
+\node[txt,font=\large] at (66.35000,14.40000) {$\Lambda_{q}$};
+\draw[draw=risegreen,line width=1.08pt,-{Stealth[length=1.62mm,width=1.35mm]}] (71.10000,12.32000)--(71.10000,15.58000);
+\path[bridge,fill=risegreen!14] (84.20000,17.60000) circle[radius=8.20000mm];
+\node[txt,font=\large] at (82.75000,14.40000) {$\Lambda_{e}$};
+\draw[draw=risegreen,line width=1.08pt,-{Stealth[length=1.62mm,width=1.35mm]}] (87.50000,12.32000)--(87.50000,15.58000);
+\node[txt,font=\large] at (76.00000,28.45000) {$C_q=B_e$};
+\draw[movement] (76.00000,17.60000)--(81.70000,17.60000);
+\path[marker] (76.00000,17.60000) circle[radius=0.66000mm];
+\path[fill=black] (76.00000,17.60000) circle[radius=0.23000mm];
+\node[txt,font=\normalsize] at (83.45000,20.70000) {$V_q>0$};
+\node[txt,font=\large] at (65.60000,5.65000) {$+cV_q$};
+\node[txt,font=\large] at (86.40000,5.65000) {$(-b)(-V_q)$};
+\node[txt,font=\normalsize] at (76.00000,-1.15000) {$\mathrm{Cov}=cb\sim t^2$};
+\fill[black!70] (73.00000,-7.85000) rectangle (76.66000,-6.25000);
+\draw[draw=black!80,line width=.48pt] (73.00000,-8.45000)--(73.00000,-5.65000);
+\node[txt,font=\normalsize,anchor=west] at (77.96000,-7.05000) {$+6$};
+\node[txt,font=\footnotesize,anchor=north] at (73.00000,-8.80000) {$0$};
+\path[bridge,fill=fallpurple!25] (118.80000,17.60000) circle[radius=8.20000mm];
+\node[txt,font=\large] at (117.35000,14.40000) {$\Lambda_{e}$};
+\draw[draw=fallpurple,line width=1.08pt,-{Stealth[length=1.62mm,width=1.35mm]}] (122.10000,15.58000)--(122.10000,12.32000);
+\path[cell,fill=risegreen!14] (135.20000,17.60000) circle[radius=8.20000mm];
+\node[txt,font=\large] at (133.75000,14.40000) {$\Lambda_{r}$};
+\draw[draw=risegreen,line width=1.08pt,-{Stealth[length=1.62mm,width=1.35mm]}] (138.50000,12.32000)--(138.50000,15.58000);
+\node[txt,font=\large] at (127.00000,28.45000) {$C_e=C_r$};
+\draw[movement] (127.00000,17.60000)--(121.30000,17.60000);
+\path[marker] (127.00000,17.60000) circle[radius=0.66000mm];
+\path[fill=black] (127.00000,17.60000) circle[radius=0.23000mm];
+\node[txt,font=\normalsize] at (119.55000,20.70000) {$V_r>0$};
+\node[txt,font=\large] at (116.60000,5.65000) {$(+c)(-V_r)$};
+\node[txt,font=\large] at (137.40000,5.65000) {$+cV_r$};
+\node[txt,font=\normalsize] at (127.00000,-1.15000) {$\mathrm{Cov}=-c^2\sim -t^2$};
+\fill[black!70] (124.00000,-7.85000) rectangle (118.51000,-6.25000);
+\draw[draw=black!80,line width=.48pt] (124.00000,-8.45000)--(124.00000,-5.65000);
+\node[txt,font=\normalsize,anchor=east] at (117.21000,-7.05000) {$-9$};
+\node[txt,font=\footnotesize,anchor=north] at (124.00000,-8.80000) {$0$};
+\node[txt] at (76.00000,-16.10000) {Bars show $169$ times the covariance before variance normalization ($t=1/5$, $i$ at a corner).};
+\end{tikzpicture}
+\end{document}

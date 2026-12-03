@@ -1,0 +1,53 @@
+% In "From local responses to a score on the graph", show which bridge contribution changes when five signs on one cycle are repaired.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=black,>=Stealth,line cap=round,line join=round]
+\definecolor{repairblue}{HTML}{2875B7}
+\definecolor{repairorange}{HTML}{DB7627}
+\useasboundingbox (0,-.35) rectangle (15.5,5.0);
+\node[anchor=west] at (.2,4.75) {(a) A nonconstant cycle};
+\node[anchor=west] at (8.30,4.75) {(b) Replace it by one phase};
+\foreach \xx/\after in {3.15/0,11.35/1}{
+  \begin{scope}[shift={(\xx,2.5)}]
+  \draw[black!48,line width=.65pt] (0,0) circle (1.17);
+  \foreach \k in {0,...,11}{
+    \pgfmathtruncatemacro{\sg}{(\k<6 || \k>10 || \after==1) ? 1 : 0}
+    \ifnum\sg=1
+      \node[draw=repairblue,fill=repairblue!11,circle,inner sep=1.5pt,minimum size=15pt,line width=.65pt] at ({30*\k}:1.17) {$+$};
+    \else
+      \node[draw=repairorange,fill=repairorange!13,circle,inner sep=1.5pt,minimum size=15pt,line width=.65pt] at ({30*\k}:1.17) {$-$};
+    \fi
+  }
+  \ifnum\after=0
+    \foreach \cut in {165,315}{
+      \draw[black,line width=1.35pt] (\cut:.86)--(\cut:1.34);
+      \draw[repairorange!75!black,line width=2pt] (\cut:1.34)--(\cut:1.53);
+    }
+  \else
+    \draw[repairblue,line width=.8pt,dash pattern=on 1.7pt off 1.4pt]
+      (177:.75) arc (177:303:.75);
+  \fi
+  \foreach \ang/\idx in {0/1,150/2,210/3}{
+    \ifnum\idx=3
+      \draw[repairorange!85!black,line width=1.75pt] (\ang:1.34)--(\ang:1.74);
+    \else
+      \draw[black!58,line width=.7pt] (\ang:1.34)--(\ang:1.74);
+    \fi
+    \node[draw=black!65,fill=white,rectangle,rounded corners=1pt,inner sep=2.5pt] at (\ang:1.98) {$s_{x_{\idx}}$};
+    \draw[black!40,line width=.55pt] (\ang:2.26)--(\ang:2.61);
+    \fill[black!35] (\ang:2.65) circle (1.5pt);
+  }
+  \node at (0,0) {$\mathcal C_v$};
+  \draw[black!60,->,line width=.5pt] (.7,1.64)--(.14,1.27);
+  \node[anchor=west,font=\footnotesize] at (.7,1.64) {field $-\lambda$};
+  \ifnum\after=0
+    \node[font=\footnotesize] at (0,-1.68) {two boundaries};
+  \else
+    \node[font=\footnotesize] at (0,-1.68) {five signs changed};
+  \fi
+  \end{scope}
+}
+\draw[->,black!65,line width=.75pt] (6.1,2.45)--(8.35,2.45);
+\node[align=center,font=\footnotesize] at (7.23,3.02) {repair $\mathcal C_v$};
+\node[align=center,font=\footnotesize] at (7.23,1.80) {fixed bridge signs};
+\node[anchor=west,font=\footnotesize] at (.2,-.18) {Cycle gain: at least two repaired boundaries};
+\node[anchor=east,font=\footnotesize] at (15.3,-.18) {Only the link to $x_3$ changes here};
+\end{tikzpicture}

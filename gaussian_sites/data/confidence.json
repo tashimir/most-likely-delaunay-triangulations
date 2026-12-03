@@ -1,0 +1,5 @@
+{
+  "samples_per_scale": 4000000,
+  "simultaneous_95_error_for_40_frequencies": 0.0009603227913199207,
+  "zero_count_upper_separate_95_family": 1.6711515355416986e-06
+}

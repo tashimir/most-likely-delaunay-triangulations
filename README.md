@@ -1,86 +1,88 @@
-# Most likely Delaunay triangulations
+# Finding most likely Delaunay triangulations of imprecise points is NP-hard
 
-Reproducibility materials for *Finding most likely Delaunay triangulations of imprecise points is NP-hard*, by Pedro M. M. de Castro. The package reconstructs the scientific illustrations, verifies the finite examples and reproduces the four-site Gaussian sampling experiment. The catalogue identifies each subject by its scientific title, independently of manuscript numbering or publication venue.
+Reproducibility materials for the paper by [Pedro M. M. de Castro](https://orcid.org/0000-0002-9470-7458). This repository contains editable sources for the drawings in the manuscript, exact checks for the finite examples, the data and classifier for an experiment on four independent Gaussian sites, and a Lean formalization of the results in the folder `lean/`.
 
-## Check the finite examples and recorded frequencies
+## Lean formalization
 
-With Python 3.10 or later:
+The module `lean/MostLikelyDelaunay/Results.lean` connects the results in the paper to their Lean declarations. See [the formalization guide](lean/README_FORMALIZATION.md) for the statement correspondence, the two classical hardness premises and the instructions for checking the proofs.
+
+## Four-site probabilities
+
+From the extracted directory, the following commands use the Python standard library to verify the rational probability bounds and recalculate frequencies and confidence intervals from the recorded counts.
 
 ```sh
-python certificate.py
-python summarize.py --check
-python -m pip install -r requirements.txt
-python verify.py
+python gaussian_sites/certificate.py
+python gaussian_sites/summarize.py --check --output results/frequencies
 ```
 
-The first two commands use the Python standard library. The probability certificate checks the centre geometry and derives the four-centre probability intervals using exact rational arithmetic. Machin's formula bounds pi; positive power series with geometric tail bounds enclose the arcsine and hyperbolic cosine. The intervals are `[0.0835, 0.0920]` for each interior-point triangulation and `[0.1039, 0.1124]` for each convex triangulation. The article supplies the probabilistic argument connecting these bounds to Gaussian sites.
+The four centres and four noise scales are in `gaussian_sites/data/experiment.json`. Each scale has 40 independent batches of 100,000 configurations. The ten type identifiers encode unordered lists of labelled triangular faces. The rows of `batch_counts.csv` give counts for individual batches. The file `frequencies.csv` gives the reference probabilities estimated from those counts and their marginal Wilson intervals. The accompanying `confidence.json` summarizes the simultaneous and zero-count bounds. In the separate four-centre counterexample, exact rational arithmetic encloses each interior-site type probability in [0.0835, 0.0920] and each convex type probability in [0.1039, 0.1124].
 
-`verify.py` checks the complete triangulations and hulls of the fifty-site scene and its three realizations, the two completions of the seven-site example, the ten four-site drawing configurations, and all sixteen subset scores for the complete graph K4. Orientation and empty-circle tests use exact integer arithmetic on the supplied finite coordinates. These are finite checks; the article's proofs establish the general results.
-
-## Reconstruct the illustrations
-
-Install the Python requirements, a LaTeX distribution with pdfLaTeX, Latin Modern, PGF/TikZ and standalone, and Poppler's `pdftoppm`. Then run:
+To generate the 16 million configurations again, use a separate Python environment with NumPy 2.2.6, install CGAL 6.1.1 and Boost, and build the C++ classifier. Each configuration is classified twice, using CGAL and an independent implementation of exact orientation and incircle predicates on its binary64 coordinates. Use a little-endian host for the binary interface to the classifier. The generator uses NumPy PCG64 with `SeedSequence([20261025, 4, scale_index, batch_index])`. Both indices start at zero.
 
 ```sh
+python -m pip install -r gaussian_sites/requirements-sampling.txt
+cmake -S gaussian_sites -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+python gaussian_sites/sample.py --classifier build/classify --output results/sampling
+python -c "from pathlib import Path; a=Path('results/sampling/batch_counts.csv'); b=Path('gaussian_sites/data/batch_counts.csv'); assert a.read_text().splitlines() == b.read_text().splitlines()"
+```
+
+On Windows with a multi-configuration generator, the executable is normally `build/Release/classify.exe`. A short build path helps MSBuild. For a quick run, append `--batches 1` to the sampling command and give it a separate output directory. Compare those four count rows with the records for batch zero in `gaussian_sites/data/batch_counts.csv`. For the full run, compare the regenerated counts and frequencies with the two files in `gaussian_sites/data/`.
+
+To draw the four-site comparison from the archived frequencies, run the following command from the supplement root. It writes `results/figures/concrete_counterexample.pdf` and requires Python and pdfLaTeX.
+
+```sh
+python graphics/four_site_comparison/build.py gaussian_sites/data/frequencies.csv results/figures
+```
+
+## Scientific illustrations
+
+Install Python 3.12, pdfLaTeX, Latin Modern, PGF/TikZ, the standalone and preview packages, and the scientific Python packages listed below. Run these commands in an environment separate from the sampling environment.
+
+```sh
+python -m pip install -r requirements.txt
 python reproduce.py
 ```
 
-This command reconstructs all fifteen subjects listed below. It renders the Gaussian surfaces from their equations and centres, builds the planar maximum-density image and exports PDF and PNG illustrations. No precomputed surface image is needed. Text uses LaTeX and Latin Modern. The surface renderer composites ray intersections in depth order, with level curves, meridian curves, projected centres and edges from the scene data.
+The command writes the 16 external figures and standalone previews of the four embedded TikZ drawings to `results/figures/`. To build one group, use `python reproduce.py gaussian`, `contacts`, `hull` or `density`. The density illustration uses a 2,200-pixel raster.
 
-Common drawings go to `results/figures/common/`. Layout-dependent drawings go to `results/figures/stacked/` and `results/figures/horizontal/`. The stacked density scene places the three-dimensional graph above its two sections. The horizontal scene puts all three views in a row. For the perturbation comparison, the stacked layout contains the centres and three realizations in a two-by-two arrangement; the horizontal layout contains the centres and the first two realizations in one row. The horizontal versions of the two decision-cell drawings also adjust their coordinate-unit size. All remaining illustrations are shared.
+The file `figure-references.json` lists each manuscript figure and the SHA-256 of its reference rendering at 144 dpi. With Poppler 26.11.0, `python check_figures.py` compares all 20 renderings. With another Poppler version, use `python check_figures.py --paper-figures PATH/TO/figures`. This command compares the external figures with the manuscript PDFs using the same renderer and matches the drawing instructions for the embedded figures against the manuscript sources.
 
-```sh
-python reproduce.py --layout stacked
-python reproduce.py --layout horizontal
-python reproduce.py --reuse-surfaces
-```
-
-The default surface width is 3,400 pixels. A full reconstruction typically takes several minutes and a few gigabytes of memory. Use `--surface-width 800 --output results/preview` for a faster preview. `--reuse-surfaces` reuses completed surface images only when their scene, resolution and generating code match. Intermediate surface files are stored in `results/scene/`.
-
-| Scientific subject | File stem | Generator and inputs |
+| Scientific subject | Editable source | Output stem |
 |---|---|---|
-| Gaussian density surfaces and planar triangulations | `gaussian_density_scene` | `code/gaussian_scene.py`, `ray_scene.py`, `xy_envelope.py`; `data/scene.json` |
-| Four Gaussian centres whose triangulation is not most probable | `concrete_counterexample` | `code/concrete_example.py`; rational probability certificate |
-| Delaunay triangulations under Gaussian perturbations | `gaussian_realizations` | `code/realizations.py`, `realizations_horizontal.py`; `data/scene.json` |
-| Observed frequencies of the ten four-site triangulations | `four_site_types` | `code/four_site_plot.py`; sampling parameters and batch counts |
-| Factorially many triangulations outranking the centres | `centre_rank` | `figures/common/centre_rank.tex` |
-| Coordinatewise Gaussian quantile coupling | `quantile` | `figures/common/quantile.tex` |
-| Encoding graph vertices by tangent-circle cycles | `vertex_chains` | `figures/common/vertex_chains.tex` |
-| Decision cells and internal contacts | `cell_geometry` | `figures/common/cell_geometry.tex` |
-| Diagonal choices at shared contacts | `local_cells` | `figures/common/local_cells.tex` |
-| From a planar cubic graph to coupled decision cells | `graph_encoding` | `figures/common/graph_encoding.tex` |
-| Completing a local diagonal choice to a full triangulation | `completion` | `code/mechanisms.py`; `data/completion.json` |
-| Bounded responses in the contact expansion | `bounded_responses` | `code/mechanisms.py`; response formulas |
-| Independent-set scores on the complete graph K4 | `k4_score` | `code/k4_score.py`; exact subset-score constants |
-| Amplifying probability gaps | `amplification` | `code/amplification.py`; gap formulas |
-| Tail decay and the bit length of a cutoff radius | `tail_encoding` | `code/mechanisms.py`; tail formulas |
+| Gaussian density graphs, a vertical section and dual adjacency | `graphics/gaussian_opening.py`, `graphics/ray_scene.py` | `gaussian_density_scene` |
+| A four-site counterexample and observed Delaunay outcomes at different noise scales | `graphics/four_site_comparison/comparison.tex`, `graphics/four_site_comparison/build.py`, `gaussian_sites/data/frequencies.csv` | `concrete_counterexample` |
+| New Delaunay adjacencies in three independent Gaussian realizations | `graphics/realizations.py` | `gaussian_realizations` |
+| Gaussian quantile coupling along a coordinate | `graphics/quantile.tex` | `quantile` (embedded TikZ) |
+| From a bar-visibility drawing to vertex cycles and the two contacts of an edge bridge | `graphics/vertex_chains_gauss.tex` | `vertex_chains_gauss` |
+| Straight cells, corner cells and their shared site | `graphics/cell_geometry.tex` | `cell_geometry` (embedded TikZ) |
+| Radial displacement and an inward shift | `graphics/radial_field.tex` | `radial_field` |
+| A bridge and its two endpoint signs | `graphics/bridge_geometry.tex` | `bridge_geometry` |
+| Radial displacements, diagonal choices and coupling scales for Gaussian sites | `graphics/local_cells_gauss.tex` | `local_cells_gauss` |
+| Encoding adjacent vertices by diagonal phases (common t = 1/5) | `graphics/graph_encoding_gauss.tex` | `graph_encoding_gauss` |
+| Completing a local diagonal choice | `graphics/completion.py` | `completion` |
+| Truncated linear comparators for a common displacement | `graphics/probability_figures.py` | `bounded_responses` |
+| Repairing a nonconstant cycle | `graphics/cycle_repair.tex` | `cycle_repair` (embedded TikZ) |
+| Independent-set scores on the complete graph K4 | `graphics/k4_score.py` | `k4_score` |
+| Local influence and the selection of two scales | `graphics/probability_figures.py` | `relative_coupling` |
+| Repetition of the candidate list | `graphics/probability_figures.py` | `amplification` |
+| Directional projection scales of elliptic noise | `graphics/elliptic_projections.tex` | `elliptic_projections` (embedded TikZ) |
+| Radius encoding length at a given tail probability | `graphics/tail_encoding.py` | `tail_encoding` |
+| A Gaussian boundary cap, the probe position and nested triangles under a change of scale | `gaussian_hulls/hull_caps.tex`, `gaussian_hulls/build_figures.py` | `hull_caps` |
+| Open-edge weights and ideal hull probabilities relative to the target | `gaussian_hulls/hull_score.tex`, `gaussian_hulls/score_data.py`, `gaussian_hulls/build_figures.py` | `hull_score` |
 
-`figures/figures.json` records titles, descriptions, sources, inputs and layout parameters. TikZ sources contain their construction coordinates. Scene and completion data include complete face and hull lists for independent geometric checking. Density heights are rescaled for display, with the transformation recorded in the generated metadata. The K4 values illustrate a quadratic objective and are not probabilities of triangulations. In the tail diagram, (Q) means that a radius with tail probability at most 2^(-s) can be encoded with polynomially many bits in s.
+## Checks of finite constructions
 
-## Repeat the four-site sampling experiment
-
-`data/experiment.json` gives four centres, four noise scales, ten complete triangulations and the seed scheme. A triangulation is encoded by its bounded triangular faces: indices `0,1,2,3` denote `A,B,C,D`, so `013|123` means faces `ABD` and `BCD`. Columns `T1` through `T10` follow the `types` list in that file. Each of forty batches per scale contains 100,000 configurations, giving 4,000,000 per scale and 16,000,000 in total.
-
-Build the C++17 classifier with CGAL 6.1.1 and its development dependencies:
-
-```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --config Release
-python sample.py --classifier build/classify
-```
-
-For a multi-configuration Windows build, use `build/Release/classify.exe`. The binary stream uses little-endian IEEE-754 binary64 coordinates. The recorded experiment used Linux x86-64, GCC 11.4 and NumPy 2.2.6. Its generator is PCG64 with `SeedSequence([20261025, 4, sigma_index, batch_index])`, using zero-based indices. CGAL classifies each configuration; independent multiprecision integer predicates check its complete face list on those coordinates. Degeneracy or disagreement stops the program.
-
-A small execution can check the installation:
+Run these commands from the supplement root with Python assertions enabled. They check the Gaussian probability bounds, the recorded count tables, the two cycle phases at a common scale, the changes in the radial tests, the geometry of nested Gaussian boundary caps and the labelled hull scores.
 
 ```sh
-python sample.py --classifier build/classify --batches 1 --samples-per-batch 1000 --output results/small
+python gaussian_sites/verify.py --output results/checks
+python cycle_contacts/check_bridges.py
+python cycle_contacts/check_geometry.py
+python cycle_contacts/check_cycle_phases.py
+python cycle_contacts/check_radial_tests.py
+python gaussian_hulls/check_nested_caps.py
+python gaussian_hulls/check_examples.py
 ```
 
-The program writes batch counts, parameters, frequencies and confidence bounds under the chosen output directory and resumes completed batches with matching parameters. Different batch or sample counts require a separate output directory. Individual coordinates are regenerated from the seeds; byte equality across software environments is not guaranteed.
-
-## Statistical interpretation
-
-`python summarize.py --check` recalculates forty frequencies and their confidence bounds from `data/batch_counts.csv`, compares them with `data/frequencies.csv` and writes the results to `results/`. For ideal independent Gaussian samples, the simultaneous 95% Hoeffding error over the forty frequencies is `sqrt(log(1600)/(2N))`. Wilson intervals are marginal 95% intervals. The zero-count bound uses a separate 95% family across the forty entries; the two simultaneous families do not jointly have a stated 95% guarantee.
-
-The binary64 sampling and rounding error has no certified distributional bound. Zero observations therefore do not establish zero probability for the continuous Gaussian model. The recorded counts suffice to rebuild the empirical figure and recalculate all reported frequencies and confidence bounds. Repeating the full simulation is optional when reconstructing the illustrations.
+Third-party dependencies and attribution are listed in [DEPENDENCIES.md](DEPENDENCIES.md).

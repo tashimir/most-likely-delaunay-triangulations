@@ -1,0 +1,2 @@
+# In "How misleading can the centres be?", install the Gaussian random generator used for the four-site experiment.
+numpy==2.2.6

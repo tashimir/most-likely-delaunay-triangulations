@@ -1,0 +1,82 @@
+% In "Linearizing the diagonal test and coupling cycles", resolve radial displacements and a deliberate shift of a Gaussian centre.
+\documentclass[11pt,tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing}
+
+\definecolor{ndtBlue}{HTML}{2875B7}
+\definecolor{ndtOrange}{HTML}{DB7627}
+\tikzset{
+ ndt picture/.style={font=\small,text=black,line cap=round,line join=round},
+ ndt construction/.style={draw=black!38,line width=.5pt,dash pattern=on 2.4pt off 2pt},
+ ndt edge/.style={draw=black!80,line width=.75pt},
+ ndt selected/.style={draw=ndtBlue,line width=1.35pt},
+ ndt arrow/.style={draw=black!80,line width=.65pt,-{Stealth[length=4pt,width=3.4pt]}},
+ ndt dot/.style={circle,fill=black,inner sep=0pt,minimum size=3.5pt},
+ ndt part/.style={anchor=west,font=\small}
+}
+
+\begin{document}
+\begin{tikzpicture}[ndt picture,x=1cm,y=1cm,
+    base/.style={draw=black!55,line width=.7pt},
+    circum/.style={draw=black!50,line width=.55pt,dash pattern=on 2.7pt off 2pt},
+    radial axis/.style={draw=black!50,densely dotted,line width=.65pt},
+    component/.style={draw=ndtOrange,line width=1.3pt,-{Stealth[length=4.8pt,width=3.8pt]}},
+    motion/.style={draw=ndtBlue,line width=1.1pt,-{Stealth[length=4.8pt,width=3.8pt]}},
+    guide/.style={draw=black!55,line width=.55pt,densely dashed},
+    lab/.style={inner sep=1pt}]
+\path[use as bounding box] (-2.4,-2.76) rectangle (10.68,2.75);
+\node[anchor=west] at (-2.38,2.60) {(a) Project the displacements};
+\node[anchor=west] at (5.02,2.60) {(b) Shift $D$ inward by $\sigma\theta_q$};
+\begin{scope}[x=2.10cm,y=2.10cm]
+\coordinate (O) at (0,0); \coordinate (A) at ({12/13},{5/13});
+\coordinate (B) at ({-12/13},{-5/13}); \coordinate (C) at ({5/13},{-12/13});
+\coordinate (D) at (1,0);
+\draw[circum] (O) circle[radius=2.10cm];
+\draw[base] (A)--(B)--(C)--(D)--cycle;
+\draw[radial axis] (C)--(O)--(D);
+\coordinate (Q) at (1.49,0); \coordinate (Zd) at (1.49,.47);
+\coordinate (V) at ({.50*5/13},{-.50*12/13});
+\coordinate (Zc) at ({.50*5/13+.50*12/13},{-.50*12/13+.50*5/13});
+\draw[guide] (Zd)--(Q) (Zc)--(V);
+\draw[black!55,line width=.45pt] (1.414,0)--(1.414,.076)--(1.49,.076);
+\draw[black!55,line width=.45pt] ($(V)+(.0289,-.0692)$)--($(V)+(.0981,-.0403)$)--($(V)+(.0692,.0289)$);
+\draw[motion] (D)--(Zd); \draw[motion] (C)--(Zc);
+\node[lab,anchor=south west] at (1.47,.48) {$Z_D$};
+\node[lab,anchor=south] at (.62,-.25) {$Z_C$};
+\draw[component] (D)--(Q); \draw[component] (C)--(V);
+\foreach \P in {A,B,C,D,O} \fill (\P) circle[radius=1.45pt];
+\node[lab,above right=2pt] at (A) {$A$};
+\node[lab,left=2pt] at (B) {$B$};
+\node[lab,above left=1.6pt] at (O) {$o_q$};
+\node[lab,below=3pt] at (C) {$C$};
+\node[lab,below right=3pt] at (D) {$D$};
+\node[lab,anchor=east] at (.14,-.40) {$V_q<0$};
+\node[lab,anchor=west] at (1.59,.0) {$Q_q>0$};
+\end{scope}
+\begin{scope}[shift={(7.45,0)},x=2.10cm,y=2.10cm]
+\coordinate (O) at (0,0); \coordinate (A) at ({12/13},{5/13});
+\coordinate (B) at ({-12/13},{-5/13}); \coordinate (C) at ({5/13},{-12/13});
+\coordinate (D) at (1,0); \coordinate (P) at (.90,0);
+\draw[circum] (O) circle[radius=2.10cm];
+\draw[base] (B)--(A)--(P)--(C)--cycle;
+\draw[black!87,line width=1.55pt] (B)--(P);
+\draw[radial axis] (O)--(P);
+\fill (O) circle[radius=1.3pt]; \node[lab,above left=1.6pt] at (O) {$o_q$};
+\draw[ndtOrange!85!black,line width=1.15pt] (D)--(P);
+\foreach \N in {A,B,C,P} \fill (\N) circle[radius=1.65pt];
+\draw[black,line width=.65pt,fill=white] (D) circle[radius=1.75pt];
+\node[lab,above right=2pt] at (A) {$A$};
+\node[lab,left=2pt] at (B) {$B$};
+\node[lab,below=3pt] at (C) {$C$};
+\node[lab,right=3.5pt] at (D) {$D$};
+\draw[black!58,line width=.45pt] (.65,-.25)--(.885,-.035);
+\node[lab,anchor=east] at (.65,-.25) {$D'$};
+\draw[ndtOrange!85!black,-{Stealth[length=3.8pt,width=3.1pt]},line width=.85pt] (1.36,-.98)--(.86,-.98);
+\fill (.86,-.98) circle[radius=1.5pt];
+\draw[black,fill=white,line width=.6pt] (1.36,-.98) circle[radius=1.65pt];
+\node[lab,anchor=north,font=\footnotesize] at (1.11,-1.07) {shift $(5\times)$};
+\end{scope}
+\end{tikzpicture}
+
+\end{document}

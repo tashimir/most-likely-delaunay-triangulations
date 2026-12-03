@@ -1,0 +1,60 @@
+% In "The most probable convex hull", show how the open hull edges determine the ideal probability through their total weight.
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath}
+\usetikzlibrary{shapes.geometric,arrows.meta}
+\definecolor{core}{HTML}{DDEBF1}
+\definecolor{cap}{HTML}{F5C684}
+\definecolor{capink}{HTML}{935216}
+\definecolor{curve}{HTML}{285F79}
+\definecolor{peak}{HTML}{146555}
+\definecolor{probeink}{HTML}{69365F}
+\tikzset{head/.style={anchor=west,inner sep=0pt},label/.style={inner sep=.6pt},axis/.style={draw=black!78,line width=.58pt},gridline/.style={draw=black!21,line width=.38pt},scoreline/.style={draw=curve,line width=1.0pt},site/.style={circle,draw=black!93,fill=capink,inner sep=1.15pt,line width=.45pt},target/.style={diamond,aspect=1,draw=black!90,fill=peak,inner sep=1.40pt,line width=.45pt}}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small,text=black,line join=round,line cap=round]
+\tikzset{example/.style={regular polygon,regular polygon sides=3,draw=black!94,fill=cap,inner sep=1.23pt,line width=.68pt},
+ optimum/.style={rectangle,draw=black!93,fill=peak,inner sep=1.70pt,line width=.62pt}}
+\node[head] at (0,43) {(a) Open edges $S=\{1,3\}$ in Fig.~7(a)};
+\node[head] at (65,43) {(b) Ideal score as a percentage of the maximum};
+\begin{scope}[shift={(1,6)}]
+\coordinate (A) at (0,19); \coordinate (B) at (12,10); \coordinate (C) at (24,7);
+\coordinate (D) at (36,10); \coordinate (E) at (48,19);
+\coordinate (one) at (1.08,12.94); \coordinate (three) at (30.5,6.5);
+\fill[core] (0,27)--(A)--(B)--(C)--(D)--(E)--(48,27)--cycle;
+\fill[fill=cap] (A)--(one)--(B)--cycle (C)--(three)--(D)--cycle;
+\draw[axis] (0,27)--(A) (B)--(C) (D)--(E)--(48,27);
+\draw[black!73,line width=.50pt,dash pattern=on 2.0pt off 1.4pt] (A)--(B) (C)--(D);
+\draw[capink,line width=.86pt] (A)--(one)--(B) (C)--(three)--(D);
+\foreach \p in {A,B,C,D,E}{\node[rectangle,fill=black,inner sep=.82pt] at (\p) {};}
+\node[site] at (one) {}; \node[site] at (three) {};
+\node[label,anchor=north east] at (1.3,12.3) {$X_1$};
+\node[label,anchor=north] at (30.5,5.55) {$X_3$};
+\node[label] at (6.8,20.1) {$a_1=2$};
+\node[label] at (17.8,13.2) {$a_2=3$};
+\node[label] at (30.3,13.2) {$a_3=4$};
+\node[label] at (41.4,20.1) {$a_4=5$};
+\end{scope}
+\node[example] at (4.5,5.8) {};
+\node[label,anchor=west] at (6.8,5.8) {$2+4=6$, at $99.996\%$ of peak};
+\begin{scope}[shift={(69,8)}]
+\foreach \y/\t in {0/99.8,12/99.9,24/100}{\draw[gridline] (0,\y)--(66,\y);
+\node[label,anchor=east] at (-1.2,\y) {$\t\%$};}
+\draw[axis] (0,25.5)--(0,0)--(66,0);
+\draw[black!49,line width=.48pt,dash pattern=on 1.5pt off 1.4pt] (33,-23.6)--(33,24);
+\foreach \x/\t in {0/0,14.14286/3,28.28571/6,33/7,47.14286/10,66/14}{
+\draw[axis] (\x,-23.6)--++(0,-.8); \node[label,anchor=north] at (\x,-24.6) {$\t$};}
+\input{score_coordinates.tex}
+\node[example] at (weightSix) {};
+\node[optimum] at (weightSeven) {};
+\node[label,anchor=south] at (33,25.2) {$2+5$ and $3+4$ attain $T=7$};
+\draw[axis] (0,-23.6)--(66,-23.6);
+\draw[capink,line width=.83pt,dash pattern=on 3pt off 1.8pt] (0,-17.7)--(66,-17.7);
+\draw[probeink,line width=.93pt,domain=0:14,samples=65] plot ({66*\x/14},{-17.7+88*(119/(112+\x)-1)});
+\node[optimum] at (33,-17.7) {};
+\node[label] at (33,-31.0) {Total weight $w=\sum_{i\in S}a_i$ \enspace ($x=\lambda w$)};
+\end{scope}
+\node[head] at (0,-.2) {(c) Why the score peaks at weight 7};
+\node[label,anchor=east] at (67.6,-5.3) {probe capture gain $1/(B+x)$};
+\node[label,anchor=east] at (67.6,-11.0) {opening cost $c=1/(B+7\lambda)$};
+\end{tikzpicture}
+\end{document}

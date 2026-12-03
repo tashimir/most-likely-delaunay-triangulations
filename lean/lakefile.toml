@@ -1,0 +1,13 @@
+# Configure the proof library for "Which results are verified in Lean, and under which hypotheses?".
+name = "MostLikelyDelaunay"
+version = "0.1.0"
+defaultTargets = ["MostLikelyDelaunay"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "MostLikelyDelaunay"

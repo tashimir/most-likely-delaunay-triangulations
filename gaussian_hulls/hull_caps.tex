@@ -1,0 +1,102 @@
+% In "The most probable convex hull", show how opening an edge and scaling its cap enter the Gaussian hull reduction.
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath}
+\usetikzlibrary{arrows.meta,patterns.meta,shapes.geometric}
+\definecolor{core}{HTML}{DDEBF1}
+\definecolor{cap}{HTML}{F5C684}
+\definecolor{added}{HTML}{FCEDD6}
+\definecolor{capink}{HTML}{935216}
+\definecolor{probeink}{HTML}{69365F}
+\definecolor{rayink}{HTML}{10695E}
+\tikzset{boundary/.style={draw=black!85,line width=.75pt},
+ base/.style={draw=black!75,dash pattern=on 2.3pt off 1.6pt,line width=.55pt},
+ fixed/.style={rectangle,fill=black,inner sep=.93pt},
+ open/.style={circle,fill=capink,draw=black!90,line width=.45pt,inner sep=1.38pt},
+ closed/.style={circle,draw=black!85,fill=white,line width=.68pt,inner sep=1.42pt},
+ probe/.style={diamond,aspect=1,draw=black!83,fill=probeink,line width=.35pt,inner sep=1.02pt},
+ hatch/.style={pattern={Lines[angle=46,distance=3.4pt,line width=.36pt]},pattern color=capink!93},
+ dim/.style={<->,>={Stealth[length=1.40mm,width=.95mm]},draw=black!75,line width=.47pt},
+ guide/.style={draw=black!55,dash pattern=on 1pt off 1pt,line width=.4pt},
+ label/.style={inner sep=.55pt}, head/.style={inner sep=0pt,anchor=west}}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small,text=black,line join=round,line cap=round]
+\node[head] at (0,48) {(a) Open edges $S=\{1,3\}$};
+\coordinate (a) at (0,19);
+\coordinate (b) at (12,10);
+\coordinate (c) at (24,7);
+\coordinate (d) at (36,10);
+\coordinate (e) at (48,19);
+\coordinate (f) at (48,42);
+\coordinate (g) at (0,42);
+\coordinate (origin) at (24,30.5);
+\coordinate (one) at (1.08,12.94);
+\coordinate (two) at (17.5,11.8);
+\coordinate (three) at (30.5,6.5);
+\coordinate (four) at (41.8,17.2);
+\coordinate (probe) at (4.9,13.5);
+\fill[core] (a)--(b)--(c)--(d)--(e)--(f)--(g)--cycle;
+\fill[fill=cap] (a)--(one)--(b)--cycle (c)--(three)--(d)--cycle;
+\draw[base] (a)--(b) (c)--(d);
+\draw[boundary] (b)--(c) (d)--(e)--(f)--(g)--(a);
+\draw[draw=capink,line width=.92pt] (a)--(one)--(b) (c)--(three)--(d);
+\foreach \p in {a,b,c,d,e,f,g}{\node[fixed] at (\p) {};}
+\foreach \p in {one,three}{\node[open] at (\p) {};}
+\foreach \p in {two,four}{\node[closed] at (\p) {};}
+\draw[draw=probeink,line width=.87pt] (23,30.5)--(25,30.5) (24,29.5)--(24,31.5);
+\node[label,anchor=south west] at (24.6,30.5) {$o$};
+\node[label] at (24,37.6) {Fixed polygon $K$};
+\node[label] at (26,23.4) {$B=\Pr(P\in K)$};
+\node[probe] at (probe) {};
+\draw[draw=probeink,line width=.50pt] (probe) -- (7.05,17.25);
+\node[label,anchor=south] at (7.05,17.35) {$P$};
+\node[label,anchor=north east] at (1.1,12.3) {$X_1$};
+\node[label,anchor=south] at (17.5,12.4) {$X_2$};
+\node[label,anchor=north] at (30.5,5.9) {$X_3$};
+\node[label,anchor=south] at (41.8,17.8) {$X_4$};
+\node[label] at (24,.15) {$P$ is in the new hull, outside $K$.};
+\begin{scope}[xshift=60mm]
+\node[head] at (0,48) {(b) Nested caps on edge 1 for a fixed outward draw};
+\coordinate (l) at (0,33);
+\coordinate (r) at (54,33);
+\coordinate (m) at (27,33);
+\coordinate (small) at (16.2,17.88);
+\coordinate (large) at (9.72,8.808);
+\coordinate (probezoom) at (25.992,27.744);
+\coordinate (normalbase) at (37,33);
+\coordinate (normalend) at (37,27.65);
+\coordinate (raytip) at (21.06,24.684);
+\fill[core] (0,33) rectangle (54,36.8);
+\fill[added] (l)--(large)--(r)--cycle;
+\path[hatch] (l)--(large)--(r)--cycle;
+\fill[fill=cap] (l)--(small)--(r)--cycle;
+\draw[boundary] (l)--(large)--(r) (l)--(small)--(r);
+\draw[base] (l)--(r);
+\draw[dim] (0,40.7)--(54,40.7);
+\node[label,fill=white,inner xsep=1.7pt] at (27,40.7) {edge length $\ell_i$};
+\draw[black!50,line width=.4pt] (0,37.9)--(0,41.7) (54,37.9)--(54,41.7);
+\draw[draw=rayink,line width=.85pt,dash pattern=on 2.8pt off 1.4pt] (m)--(large);
+\draw[draw=rayink,line width=.86pt,-{Stealth[length=1.6mm]}] (m)--(raytip);
+\draw[draw=black!89,line width=.64pt,-{Stealth[length=1.65mm]}] (normalbase)--(normalend);
+\draw[black!65,line width=.36pt] (38.4,33)--(38.4,31.6)--(37,31.6);
+\node[label,anchor=west] at (38.1,28.9) {$u_i$};
+\node[label,anchor=east] at (22.4,28.25) {$V$};
+\foreach \p in {l,r}{\node[fixed] at (\p) {};}
+\foreach \p in {small,large}{\node[open] at (\p) {};}
+\draw[black,line width=.85pt] (27,32.1)--(27,33.9);
+\node[label,anchor=south] at (27,34.1) {$M_i$};
+\node[probe] at (probezoom) {};
+\node[label,anchor=west] at (26.9,27.8) {$P$};
+\draw[guide] (small)--(57.6,17.88) (large)--(57.6,8.808);
+\draw[dim] (57.2,8.808)--(57.2,17.88);
+\node[label,anchor=west] at (58.0,13.3) {$(s'-s)h$};
+\draw[black!56,line width=.38pt] (14.35,22.55)--(15.85,18.75);
+\node[label] at (15.1,24.55) {$X_i(s)$};
+\node[label,anchor=north] at (9.72,8.05) {$X_i(s')$};
+\node[label,anchor=west] at (.3,.15) {$X_i(s)=M_i+sV,\quad h=V\cdot u_i>0$};
+\fill[added] (.5,-7.4) rectangle (4.5,-4.6);
+\path[hatch] (.5,-7.4) rectangle (4.5,-4.6);
+\node[label,anchor=west] at (5.4,-6) {Area added as $s$ increases to $s'$ is $\tfrac12\ell_i(s'-s)h$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

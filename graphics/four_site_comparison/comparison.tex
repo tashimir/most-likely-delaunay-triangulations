@@ -1,0 +1,96 @@
+% In "How misleading can the centres be?", compare certified Delaunay probabilities with observed outcome frequencies for two four-site configurations.
+\documentclass[border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,tikz}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\definecolor{outline}{HTML}{344751}
+\definecolor{centre}{HTML}{A65121}
+\definecolor{flip}{HTML}{245F80}
+\definecolor{warmfill}{HTML}{F6D4AC}
+\definecolor{bluefill}{HTML}{93B8C9}
+\definecolor{greyfill}{HTML}{E2E2E2}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,
+ every node/.style={inner sep=0pt, text=black, font=\fontsize{7.6}{8.5}\selectfont},
+ heading/.style={font=\fontsize{9}{10}\selectfont\bfseries,anchor=west},
+ letter/.style={font=\fontsize{7.2}{8}\selectfont},
+ hull/.style={draw=outline,line width=.62pt,line join=round},
+ edge/.style={line width=1pt,line cap=round},
+ point/.style={circle,fill=outline,inner sep=0pt,minimum size=2.5pt}]
+\path[use as bounding box] (-1.0,0) rectangle (146.8,52);
+\node[heading] at (0,49) {(a) Interior centre, certified bounds};
+\node[heading] at (65,49) {(b) Near-square centres, frequencies (\%)};
+\newcommand{\quartet}[2]{
+ \begin{scope}[shift={(#1,31.3)}]
+  \coordinate (A) at (-6.3,-6.3); \coordinate (B) at (6.3,-6.3);
+  \coordinate (C) at (0,6.3);
+  \ifnum#2=0
+    \coordinate (D) at (0,0);
+    \path[fill=warmfill!28] (A)--(B)--(C)--cycle;
+    \draw[hull] (A)--(B)--(C)--cycle;
+    \draw[edge,centre] (A)--(D)--(B) (D)--(C);
+    \node[letter,below=1.0mm] at (D) {$D$};
+  \else
+    \coordinate (D) at (-7.9,5.3);
+    \path[fill=bluefill!28] (A)--(B)--(C)--(D)--cycle;
+    \draw[hull] (A)--(B)--(C)--(D)--cycle;
+    \draw[edge,flip] (A)--(C);
+    \node[letter,above left=.6mm] at (D) {$D$};
+  \fi
+  \foreach \p in {A,B,C,D} {\node[point] at (\p) {};}
+  \node[letter,below left=.6mm] at (A) {$A$};
+  \node[letter,below right=.6mm] at (B) {$B$};
+  \node[letter,above=.7mm] at (C) {$C$};
+ \end{scope}}
+\quartet{13.5}{0} \quartet{46.6}{1}
+\node at (13.5,19.4) {At the centres};
+\node at (46.6,19.4) {One competitor};
+\begin{scope}[shift={(4.0,0)},x=16.1mm]
+ \foreach \L/\R/\col/\label in {.35/1.2/centre/{8.35--9.20\%},2.39/3.24/flip/{10.39--11.24\%}}{
+    \draw[\col,line width=2.35pt] (\L,10.2)--(\R,10.2);
+    \draw[\col,line width=.75pt] (\L,9.05)--(\L,11.35) (\R,9.05)--(\R,11.35);
+    \node at ({(\L+\R)/2},13.8) {\label};}
+ \draw[outline!73,line width=.45pt] (1.20,8.55)--(1.20,5.0)--(2.39,5.0)--(2.39,8.55);
+ \node[fill=white,inner xsep=1.1mm] at (1.795,5.0) {$1.19$ pp};
+\end{scope}
+\newcommand{\keyglyph}[2]{
+ \begin{scope}[shift={(#1,39)}]
+  \coordinate (A) at (-2.3,-2.3); \coordinate (B) at (2.3,-2.3);
+  \coordinate (D) at (-2.3,2.3);
+  \ifnum#2=0
+   \coordinate (C) at (2.3,2.44); \path[fill=warmfill!65] (A)--(B)--(C)--(D)--cycle;
+   \draw[edge,centre] (B)--(D);
+   \node[letter,above left=.35mm] at (D) {$D$}; \node[letter,below right=.35mm] at (B) {$B$};
+  \else
+   \coordinate (C) at (2.3,1.98); \path[fill=bluefill!65] (A)--(B)--(C)--(D)--cycle;
+   \draw[edge,flip] (A)--(C);
+   \node[letter,below left=.35mm] at (A) {$A$}; \node[letter,above right=.35mm] at (C) {$C$};
+  \fi
+  \draw[hull,line width=.45pt] (A)--(B)--(C)--(D)--cycle;
+  \foreach \p in {A,B,C,D} {\fill[outline] (\p) circle (.27mm);}
+ \end{scope}}
+\keyglyph{77.7}{0} \node[anchor=west] at (82.8,39) {Centre ($BD$)};
+\keyglyph{104.2}{1} \node[anchor=west] at (109.3,39) {Flip ($AC$)};
+\path[fill=greyfill,draw=outline!55,line width=.35pt] (127.6,37.7) rectangle (130.2,40.3);
+\node[anchor=west] at (131.6,39) {Other eight};
+\node at (69.0,33.7) {$\sigma$};
+\node[anchor=east,font=\fontsize{6.7}{7}\selectfont] at (143.8,33.7) {Other (\%)};
+\newcommand{\frequencyrow}[8]{
+ \pgfmathsetmacro{\rowy}{28.4-#2*7.6}
+ \begin{scope}[shift={(76.0,\rowy)},x=.552mm]
+   \path[fill=warmfill] (0,-2.0) rectangle (#3,2.0);
+   \path[fill=bluefill] (#3,-2.0) rectangle ({#3+#5},2.0);
+   \path[fill=greyfill] ({#3+#5},-2.0) rectangle (100,2.0);
+   \draw[outline!85,line width=.45pt] (#3,-2.0)--(#3,2.0);
+   \ifdim#7pt>0pt \draw[outline!85,line width=.45pt] ({#3+#5},-2.0)--({#3+#5},2.0);\fi
+   \draw[outline!48,line width=.25pt] (0,-2.0) rectangle (100,2.0);
+   \node at ({#3/2},0) {#4};
+   \node at ({#3+#5/2},0) {#6};
+ \end{scope}
+ \node at (69.0,\rowy) {#1};
+ \node[anchor=east] at (143.8,\rowy) {#8};
+}
+\input{four_site_counts.tex}
+\end{tikzpicture}
+\end{document}

@@ -5,7 +5,6 @@ type: software
 authors:
   - family-names: "de Castro"
     given-names: "Pedro M. M."
-    affiliation: "Centro de Informatica, Universidade Federal de Pernambuco"
+    affiliation: "Centro de Informática, Universidade Federal de Pernambuco"
     orcid: "https://orcid.org/0000-0002-9470-7458"
-version: "1.0.0"
 repository-code: "https://github.com/tashimir/most-likely-delaunay-triangulations"

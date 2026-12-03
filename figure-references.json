@@ -1,0 +1,146 @@
+{
+  "renderer": "pdftoppm 26.11.0, PPM RGB, 144 dpi",
+  "embedded_reference": "Standalone PDF compiled from the same TikZ drawing instructions; float layout belongs to the manuscript.",
+  "figures": [
+    {
+      "name": "amplification",
+      "kind": "external PDF",
+      "manuscript_file": "amplification.pdf",
+      "manuscript_file_sha256": "bdb1c79b853008bf9e6873208dde5a7589b2bbb672b853a1ec5d93347fca340e",
+      "ppm_sha256_at_144dpi": "ae232280fd707d7c846382071b655c6b859c974965c43e4005ece474db9cb640"
+    },
+    {
+      "name": "bounded_responses",
+      "kind": "external PDF",
+      "manuscript_file": "bounded_responses.pdf",
+      "manuscript_file_sha256": "19071a142899fdfcf111af1ac1611abe4197369c9eecac761a333d7c15e545f2",
+      "ppm_sha256_at_144dpi": "1c57e73ab86387380bd4f99172e9284629dea3c902fb2c8e61b2456c5fd8f008"
+    },
+    {
+      "name": "bridge_geometry",
+      "kind": "external PDF",
+      "manuscript_file": "bridge_geometry.pdf",
+      "manuscript_file_sha256": "e59ed2d9f8f90047b5578c469b32c2db39ef9154c8e2716c59b55bcb79334b40",
+      "ppm_sha256_at_144dpi": "653d841841ac3b06605b45084d161218bf557136d5fb5384beaf3ab79fc36b3a"
+    },
+    {
+      "name": "cell_geometry",
+      "kind": "embedded TikZ",
+      "manuscript_file": "cell_geometry.tex",
+      "manuscript_file_sha256": "34a42e9e627c1d778903272d957bc994c97be9f096fd1ed6ff494330080cc8d3",
+      "ppm_sha256_at_144dpi": "d48cb45a61a6033ede30cad49c5e1eefb64c5848fb6d30980ab64134f0ea2774"
+    },
+    {
+      "name": "completion",
+      "kind": "external PDF",
+      "manuscript_file": "completion.pdf",
+      "manuscript_file_sha256": "b0559b63f6aa6befd39b383e0fb371ca2df2916180b5f5b3685ca87e8da53364",
+      "ppm_sha256_at_144dpi": "848e74891204fb9d81bab91e5aa5a083936ff05d93290408f43f08fc69f6f075"
+    },
+    {
+      "name": "concrete_counterexample",
+      "kind": "external PDF",
+      "manuscript_file": "concrete_counterexample.pdf",
+      "manuscript_file_sha256": "a9f62107e6b36c8bb9a158656fae86bf783366d408b5cd6ee5eaf51d18e60bc2",
+      "ppm_sha256_at_144dpi": "7602b426d33e07b47f31088a64c4896c18d21f34c5cf611de2d3cd2032629822"
+    },
+    {
+      "name": "cycle_repair",
+      "kind": "embedded TikZ",
+      "manuscript_file": "cycle_repair.tex",
+      "manuscript_file_sha256": "85dd60a0f39a5b47d2224647bad34a35d0648640988556ad7c4cc74c680807f2",
+      "ppm_sha256_at_144dpi": "125183de5b47867aea815c8bea7190105e6b1203e8969ab5860884c2e253a6ef"
+    },
+    {
+      "name": "elliptic_projections",
+      "kind": "embedded TikZ",
+      "manuscript_file": "elliptic_projections.tex",
+      "manuscript_file_sha256": "9e98d7d29c3b6df46bc106f6271e20c61af57cee1957e9743c8933fd7449e0d5",
+      "ppm_sha256_at_144dpi": "bde524c59916851f25e26b718031a36a8f93c2941e28b1f30f2b9f4b0950f7c6"
+    },
+    {
+      "name": "gaussian_density_scene",
+      "kind": "external PDF",
+      "manuscript_file": "gaussian_density_scene.pdf",
+      "manuscript_file_sha256": "9dba50055a6419d963286d03658d3a37649ea0c0b6d3a68952182037c17f8450",
+      "ppm_sha256_at_144dpi": "cddf16f1ff129efcef5617965d7b5a8658696c2034ec568e7d1649300594d2e8"
+    },
+    {
+      "name": "gaussian_realizations",
+      "kind": "external PDF",
+      "manuscript_file": "gaussian_realizations.pdf",
+      "manuscript_file_sha256": "9481c2d853433e3a6f911c0e013b151cda3b207565fbe17e1d7488d8a7f08984",
+      "ppm_sha256_at_144dpi": "7f2e5679bd58c21b644876cb9a8b98f1a23e7b42b064b4193c553d35edada753"
+    },
+    {
+      "name": "graph_encoding_gauss",
+      "kind": "external PDF",
+      "manuscript_file": "graph_encoding_gauss.pdf",
+      "manuscript_file_sha256": "f6e387e921cb5401910765b3f07a34ce7ac27d55a66c7fe06c9522e5ae08059b",
+      "ppm_sha256_at_144dpi": "31536c99d8ca8b01b0620b59597b041904661320cc419a2a663d7b43d03c61bd"
+    },
+    {
+      "name": "hull_caps",
+      "kind": "external PDF",
+      "manuscript_file": "hull_caps.pdf",
+      "manuscript_file_sha256": "22f890829180514137338cc2315a3678796c044615580f5bb534beac7a4ceba4",
+      "ppm_sha256_at_144dpi": "723a2ae486866c991cfea27a25031665c738765cddd01221edb89f85b99c7de7"
+    },
+    {
+      "name": "hull_score",
+      "kind": "external PDF",
+      "manuscript_file": "hull_score.pdf",
+      "manuscript_file_sha256": "d3a5ce2f5efd2624e46a2ce6683069047dad387ccc1751aa9e98a8e0f6e7cbe5",
+      "ppm_sha256_at_144dpi": "ef9ea76c4cb120435aa1ecaffe78738133fd5c60f2499516d9abff8b3380c8ff"
+    },
+    {
+      "name": "k4_score",
+      "kind": "external PDF",
+      "manuscript_file": "k4_score.pdf",
+      "manuscript_file_sha256": "7d99f460e9df929ce696ff3a78ddd176e5d9fa26adf3087847cd68f9de4d2c01",
+      "ppm_sha256_at_144dpi": "cc51a6bc4b04855559616a5824dd8ab989fbb428e8cd042432e2bf2170c6eb88"
+    },
+    {
+      "name": "local_cells_gauss",
+      "kind": "external PDF",
+      "manuscript_file": "local_cells_gauss.pdf",
+      "manuscript_file_sha256": "c15620e02e6cf6a20ecd0214cb6df3f363b5aba5858d575c759520d346ce0eb4",
+      "ppm_sha256_at_144dpi": "2cc2215c93845b14b6a17afc6ad4a3f07c5dd2e6fd7083903e054e948ef6a899"
+    },
+    {
+      "name": "quantile",
+      "kind": "embedded TikZ",
+      "manuscript_file": "quantile.tex",
+      "manuscript_file_sha256": "9603eb66f1b16210ee0d28e0fefb2c5260565c469497734b2764cb0b5ad066c6",
+      "ppm_sha256_at_144dpi": "07a8f659a286b9bac6b002de9de8c37fc2bb5c208986e5a7f81605463db40848"
+    },
+    {
+      "name": "radial_field",
+      "kind": "external PDF",
+      "manuscript_file": "radial_field.pdf",
+      "manuscript_file_sha256": "c1494a31ad1ce7539b6bd06760d82f365d0e5c86cf7c967cae19a762655e8c91",
+      "ppm_sha256_at_144dpi": "1197226826b972c8ca7ceb2066bd3f256c5a930f15863b531f61970cbbe0ccd4"
+    },
+    {
+      "name": "relative_coupling",
+      "kind": "external PDF",
+      "manuscript_file": "relative_coupling.pdf",
+      "manuscript_file_sha256": "93e62e377e65ac48b297f94d0a4bc0ccf9c0c20f132d20d3be705a55b07e3dfb",
+      "ppm_sha256_at_144dpi": "6918392dbcb28cbb6ee4949edb4461eac6ea9320f2e9d0743a232770e91f793d"
+    },
+    {
+      "name": "tail_encoding",
+      "kind": "external PDF",
+      "manuscript_file": "tail_encoding.pdf",
+      "manuscript_file_sha256": "894f113ba8d2180ecb295fb43bded7cc6a1e06ea6a773c42c110a129b62173b9",
+      "ppm_sha256_at_144dpi": "27e202d005bd4067fc5568ccc38b831105f9cec8f39da30c045674b8b460e4ff"
+    },
+    {
+      "name": "vertex_chains_gauss",
+      "kind": "external PDF",
+      "manuscript_file": "vertex_chains_gauss.pdf",
+      "manuscript_file_sha256": "5de3aba51a1648e4468c01d1e00f4b1860a3987dabdfc663ee07808802534bc6",
+      "ppm_sha256_at_144dpi": "29bbc69e7c063c0afc02d1bc19c7133e7d0a4719f95300d909743d04a3ad37b5"
+    }
+  ]
+}

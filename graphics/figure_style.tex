@@ -1,0 +1,14 @@
+% In "Rounding Gaussian coordinates", set the line, colour and marker conventions for Gaussian quantile coupling.
+\definecolor{ndtBlue}{HTML}{2875B7}
+\definecolor{ndtOrange}{HTML}{DB7627}
+\tikzset{
+ ndt picture/.style={font=\small,text=black,line cap=round,line join=round},
+ ndt construction/.style={draw=black!45,line width=.5pt,dash pattern=on 2.5pt off 2pt},
+ ndt edge/.style={draw=black!85,line width=.7pt},
+ ndt selected/.style={draw=ndtBlue,line width=1.25pt},
+ ndt arrow/.style={draw=black!85,line width=.7pt,-{Stealth[length=4pt,width=3.6pt]}},
+ ndt part/.style={font=\small,anchor=west},
+ ndt dot/.style={circle,fill=black,inner sep=0pt,minimum size=3.2pt},
+ ndt orientation mark/.style={rectangle,draw=ndtOrange,fill=white,line width=.9pt,inner sep=0pt,minimum size=3.6pt},
+ ndt incircle mark/.style={circle,draw=ndtOrange,fill=white,line width=.9pt,inner sep=0pt,minimum size=4.1pt}
+}
